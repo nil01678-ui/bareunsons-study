@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바른손사 합격스터디 2기 가이드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2744;
+    --navy-light: #243456;
+    --gold: #d4a853;
+    --gold-light: #f0d68a;
+    --cream: #faf6ee;
+    --cream-dark: #f0ead6;
+    --text: #2c2c2c;
+    --text-light: #5a5a5a;
+    --white: #ffffff;
+    --green: #2d8f5e;
+    --red: #c0392b;
+    --blue-link: #2563eb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    color: var(--white);
+    padding: 48px 24px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(212,168,83,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(212,168,83,0.05) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(212,168,83,0.15);
+    border: 1px solid rgba(212,168,83,0.3);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+  }
+
+  .hero p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+  }
+
+  /* ── TAB SELECTOR ── */
+  .tab-container {
+    display: flex;
+    gap: 0;
+    padding: 0 24px;
+    margin-top: -20px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 16px 12px;
+    border: none;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 12px 12px 0 0;
+    background: var(--cream-dark);
+    color: var(--text-light);
+    position: relative;
+  }
+
+  .tab-btn.active {
+    background: var(--white);
+    color: var(--navy);
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.06);
+  }
+
+  .tab-btn .tab-price {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 2px;
+    opacity: 0.6;
+  }
+
+  .tab-btn.active .tab-price {
+    color: var(--gold);
+    opacity: 1;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content-area {
+    background: var(--white);
+    margin: 0 24px;
+    border-radius: 0 0 16px 16px;
+    padding: 28px 20px 36px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.35s ease;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── STEP BLOCKS ── */
+  .step {
+    margin-bottom: 32px;
+  }
+
+  .step:last-child {
+    margin-bottom: 0;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .step-number {
+    width: 28px;
+    height: 28px;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  .step-body {
+    padding-left: 38px;
+  }
+
+  .step-body p {
+    font-size: 13.5px;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.75;
+  }
+
+  /* ── INFO CARDS ── */
+  .info-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .info-card.highlight {
+    background: linear-gradient(135deg, #fef9ed 0%, #fdf3db 100%);
+    border: 1px solid rgba(212,168,83,0.2);
+  }
+
+  .info-card.warning {
+    background: #fef5f4;
+    border: 1px solid rgba(192,57,43,0.12);
+  }
+
+  .info-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--navy);
+  }
+
+  .info-card p, .info-card li {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  .info-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-card ul li {
+    padding: 4px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .info-card ul li::before {
+    content: '・';
+    position: absolute;
+    left: 2px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* ── CERT METHOD ── */
+  .cert-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .cert-item:last-child {
+    border-bottom: none;
+  }
+
+  .cert-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    background: var(--cream);
+  }
+
+  .cert-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .cert-desc {
+    font-size: 12.5px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+
+  /* ── LINK BUTTON ── */
+  .link-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s ease;
+  }
+
+  .link-btn:hover, .link-btn:active {
+    background: var(--cream-dark);
+    transform: translateY(-1px);
+  }
+
+  .link-btn .link-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .link-btn .link-icon.blue { background: #e8f0fe; }
+  .link-btn .link-icon.green { background: #e6f5ed; }
+  .link-btn .link-icon.orange { background: #fef3e2; }
+  .link-btn .link-icon.purple { background: #f0e8fe; }
+
+  .link-btn .link-text {
+    flex: 1;
+  }
+
+  .link-btn .link-title {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .link-btn .link-sub {
+    font-size: 11.5px;
+    color: var(--text-light);
+    margin-top: 1px;
+  }
+
+  .link-btn .link-arrow {
+    color: #bbb;
+    font-size: 14px;
+  }
+
+  /* ── BADGE TAGS ── */
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+
+  .badge.required {
+    background: #fde8e6;
+    color: var(--red);
+  }
+
+  .badge.optional {
+    background: #e6f5ed;
+    color: var(--green);
+  }
+
+  .badge.exclusive {
+    background: #fef3e2;
+    color: #b8860b;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0,0,0,0.08), transparent);
+    margin: 24px 0;
+  }
+
+  /* ── BOTTOM SECTION ── */
+  .bottom-section {
+    padding: 0 24px 40px;
+    text-align: center;
+  }
+
+  .bottom-section .account-info {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    margin-bottom: 16px;
+  }
+
+  .bottom-section .account-info h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .bottom-section .account-info p {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+
+  .bottom-section .tags {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 16px;
+    line-height: 1.8;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 20px 24px 32px;
+    font-size: 11px;
+    color: #bbb;
+  }
+
+  /* ── 1:1 EXCLUSIVE BADGE ── */
+  .exclusive-section {
+    background: linear-gradient(135deg, #faf6ee 0%, #f5eed8 100%);
+    border: 1px solid rgba(212,168,83,0.25);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .exclusive-section::before {
+    content: '1:1 전용';
+    position: absolute;
+    top: -10px;
+    left: 16px;
+    background: var(--gold);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .exclusive-section h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    margin-top: 4px;
+  }
+
+  .exclusive-section ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exclusive-section ul li {
+    font-size: 13px;
+    color: var(--text-light);
+    padding: 3px 0 3px 18px;
+    position: relative;
+    line-height: 1.7;
+  }
+
+  .exclusive-section ul li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 10px;
+    top: 5px;
+  }
+
+  /* ── QUOTE ── */
+  .quote-block {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    margin: 32px 24px 24px;
+  }
+
+  .quote-block .emoji {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .quote-block p {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  .quote-block p span {
+    color: var(--gold);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="hero-badge">STUDY GUIDE</div>
+  <h1>바른손사<br><span>합격스터디 2기</span></h1>
+  <p>가이드를 끝까지 읽고 오늘 안에 세팅을 완료해주세요!</p>
+</div>
+
+<!-- ══ TABS ══ -->
+<div class="tab-container">
+  <button class="tab-btn active" onclick="switchTab('group')">
+    📚 그룹스터디
+    <span class="tab-price">3만원</span>
+  </button>
+  <button class="tab-btn" onclick="switchTab('one')">
+    🎯 1:1 관리반
+    <span class="tab-price">15만원</span>
+  </button>
+</div>
+
+<!-- ══ CONTENT ══ -->
+<div class="content-area">
+
+  <!-- ──────────── 그룹스터디 ──────────── -->
+  <div class="tab-content active" id="tab-group">
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">1</div>
+        <div class="step-title">기본 안내</div>
+      </div>
+      <div class="step-body">
+        <div class="info-card">
+          <ul>
+            <li>관리기간 : 가입일로부터 <strong>30일</strong> (연장 7일 전 안내)</li>
+            <li>벌칙보증금 : 1만원 <span style="color:var(--red); font-weight:600;">❗미인증 1회당 5천원 차감</span></li>
+          </ul>
+        </div>
+        <div class="info-card warning">
+          <h4>⚠️ 환불 안내</h4>
+          <p>스터디 시작과 동시에 전략상담 및 피드백이 제공되므로 환불은 불가합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">2</div>
+        <div class="step-title">인증 세팅 <span class="badge required">오늘 완료</span></div>
+      </div>
+      <div class="step-body">
+        <div class="info-card">
+          <h4>📱 초기 세팅 (2분 소요)</h4>
+          <ul>
+            <li><strong>타임스탬프앱</strong> 설치 (앱스토어/플레이스토어)</li>
+            <li>아래 구글폼 접속 → <strong>구글 계정 로그인</strong> → 제출</li>
+          </ul>
+        </div>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeMMeVd-vlWdpTf-HiodvVOalP0sSNI1NQw2eSHCzdXx8sQ8g/viewform?usp=header" target="_blank" class="link-btn">
+          <div class="link-icon blue">📋</div>
+          <div class="link-text">
+            <div class="link-title">인증 구글폼</div>
+            <div class="link-sub">기상·학습·취침 인증 제출</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+
+        <div class="divider"></div>
+
+        <div class="info-card">
+          <h4>📸 인증 방법</h4>
+          <div class="cert-item">
+            <div class="cert-icon">🕕</div>
+            <div>
+              <div class="cert-label">기상인증</div>
+              <div class="cert-desc">책상에 앉아 교재 + 펜을 든 손 (손목 포함) 촬영</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">📖</div>
+            <div>
+              <div class="cert-label">학습인증</div>
+              <div class="cert-desc">공부 중 기상인증과 동일한 방식으로 촬영</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">🌙</div>
+            <div>
+              <div class="cert-label">취침인증</div>
+              <div class="cert-desc">침대에 누워 하반신 전체 촬영</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--text-light); padding-left:2px;">⚙️ 모두 구글폼으로 인증하면 <strong>자동으로 점수·랭킹</strong>이 표시됩니다.</p>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">3</div>
+        <div class="step-title">학습도구</div>
+      </div>
+      <div class="step-body">
+        <a href="https://heartfelt-paletas-8eb9e4.netlify.app" target="_blank" class="link-btn">
+          <div class="link-icon green">📘</div>
+          <div class="link-text">
+            <div class="link-title">바른손사 공부방 사용법</div>
+            <div class="link-sub">사용법을 먼저 확인하세요</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="https://lucky-crostata-a763b9.netlify.app" target="_blank" class="link-btn">
+          <div class="link-icon purple">📚</div>
+          <div class="link-text">
+            <div class="link-title">바른손사 공부방</div>
+            <div class="link-sub">공부할 때 이용하세요</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="https://cafe.naver.com/barunsonsa" target="_blank" class="link-btn">
+          <div class="link-icon orange">☕</div>
+          <div class="link-text">
+            <div class="link-title">네이버카페 가입</div>
+            <div class="link-sub">핵심요약자료 & 학습데이터 이용</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ──────────── 1:1 관리반 ──────────── -->
+  <div class="tab-content" id="tab-one">
+
+    <!-- STEP 1 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">1</div>
+        <div class="step-title">기본 안내</div>
+      </div>
+      <div class="step-body">
+        <div class="info-card">
+          <ul>
+            <li>관리기간 : 가입일로부터 <strong>30일</strong> (연장 7일 전 안내)</li>
+            <li>벌칙보증금 : 1만원 <span style="color:var(--red); font-weight:600;">❗미인증 1회당 5천원 차감</span></li>
+          </ul>
+        </div>
+        <div class="info-card warning">
+          <h4>⚠️ 환불 안내</h4>
+          <p>스터디 시작과 동시에 전략상담 및 피드백이 제공되므로 환불은 불가합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">2</div>
+        <div class="step-title">인증 세팅 <span class="badge required">오늘 완료</span></div>
+      </div>
+      <div class="step-body">
+        <div class="info-card">
+          <h4>📱 초기 세팅 (2분 소요)</h4>
+          <ul>
+            <li><strong>타임스탬프앱</strong> 설치 (앱스토어/플레이스토어)</li>
+            <li>아래 구글폼 접속 → <strong>구글 계정 로그인</strong> → 제출</li>
+          </ul>
+        </div>
+
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeMMeVd-vlWdpTf-HiodvVOalP0sSNI1NQw2eSHCzdXx8sQ8g/viewform?usp=header" target="_blank" class="link-btn">
+          <div class="link-icon blue">📋</div>
+          <div class="link-text">
+            <div class="link-title">인증 구글폼</div>
+            <div class="link-sub">기상·학습·취침 인증 제출</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+
+        <div class="divider"></div>
+
+        <div class="info-card">
+          <h4>📸 인증 방법</h4>
+          <div class="cert-item">
+            <div class="cert-icon">🕕</div>
+            <div>
+              <div class="cert-label">기상인증</div>
+              <div class="cert-desc">책상에 앉아 교재 + 펜을 든 손 (손목 포함) 촬영</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">📖</div>
+            <div>
+              <div class="cert-label">학습인증</div>
+              <div class="cert-desc">공부 중 기상인증과 동일한 방식으로 촬영</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon">🌙</div>
+            <div>
+              <div class="cert-label">취침인증</div>
+              <div class="cert-desc">침대에 누워 하반신 전체 촬영</div>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:12px; color:var(--text-light); padding-left:2px;">⚙️ 모두 구글폼으로 인증하면 <strong>자동으로 점수·랭킹</strong>이 표시됩니다.</p>
+
+        <div class="divider"></div>
+
+        <div class="info-card highlight">
+          <h4>💪 운동인증 <span class="badge optional">희망자</span></h4>
+          <ul>
+            <li>스쿼트 50개 / 버핏 20개 / 플랭크 1분</li>
+            <li>전신영상으로 촬영 후 <strong>카카오톡 전송</strong></li>
+            <li>자유운동 30분 추가 가능</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">3</div>
+        <div class="step-title">학습도구</div>
+      </div>
+      <div class="step-body">
+
+        <div class="info-card highlight">
+          <h4>📎 개인 학습플래너</h4>
+          <p>구글폼 인증에 사용하신(또는 사용하실) <strong>구글 이메일</strong>을 카톡으로 알려주시면 개인 학습플래너 링크를 바로 보내드립니다. 학습상담 후 직접 계획을 작성하시게 됩니다.</p>
+        </div>
+
+        <a href="https://heartfelt-paletas-8eb9e4.netlify.app" target="_blank" class="link-btn">
+          <div class="link-icon green">📘</div>
+          <div class="link-text">
+            <div class="link-title">바른손사 공부방 사용법</div>
+            <div class="link-sub">사용법을 먼저 확인하세요</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="https://lucky-crostata-a763b9.netlify.app" target="_blank" class="link-btn">
+          <div class="link-icon purple">📚</div>
+          <div class="link-text">
+            <div class="link-title">바른손사 공부방</div>
+            <div class="link-sub">공부할 때 이용하세요</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+        <a href="https://cafe.naver.com/barunsonsa" target="_blank" class="link-btn">
+          <div class="link-icon orange">☕</div>
+          <div class="link-text">
+            <div class="link-title">네이버카페 가입</div>
+            <div class="link-sub">핵심요약자료 & 학습데이터 이용</div>
+          </div>
+          <div class="link-arrow">→</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- STEP 4: 1:1 전용 -->
+    <div class="step">
+      <div class="step-header">
+        <div class="step-number">4</div>
+        <div class="step-title">1:1 관리반 전용 혜택</div>
+      </div>
+      <div class="step-body">
+        <div class="exclusive-section">
+          <h4>포함된 서비스</h4>
+          <ul>
+            <li>카카오톡 <strong>1:1 학습상담</strong> & 피드백 상시</li>
+            <li>개인별 맞춤 <strong>학습플래너</strong> 활용</li>
+            <li>답안작성 피드백 제공 <span style="font-size:11px; color:var(--text-light);">(행정사/손해사정사)</span></li>
+            <li>10개년 기출분석 요약, 데일리문제, 주간모의고사 <span style="font-size:11px; color:var(--text-light);">(공인중개사)</span></li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>📋 첫 학습상담</h4>
+          <p>궁금한 점이나 현재 학습 고민이 있으시면 <strong>편하게 카톡</strong> 주세요. 상황에 맞는 학습전략을 함께 설계하겠습니다.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ══ QUOTE ══ -->
+<div class="quote-block">
+  <div class="emoji">🔥</div>
+  <p><span>꾸준함 = 합격</span><br>오늘부터 함께 달려봅시다!</p>
+</div>
+
+<!-- ══ BOTTOM ══ -->
+<div class="bottom-section">
+  <div class="account-info">
+    <h4>💰 계좌 안내 (연장 및 벌금 납부)</h4>
+    <p>케이뱅크 100-211-447020 조윤</p>
+  </div>
+  <div class="tags">
+    #바른손사스터디 #합격습관 #기상스터디
+  </div>
+</div>
+
+<div class="footer">
+  © 바른손사 합격시스템연구소
+</div>
+
+<script>
+  function switchTab(type) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+    if (type === 'group') {
+      document.querySelectorAll('.tab-btn')[0].classList.add('active');
+      document.getElementById('tab-group').classList.add('active');
+    } else {
+      document.querySelectorAll('.tab-btn')[1].classList.add('active');
+      document.getElementById('tab-one').classList.add('active');
+    }
+
+    window.scrollTo({ top: document.querySelector('.tab-container').offsetTop - 10, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
